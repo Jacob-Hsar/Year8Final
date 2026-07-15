@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pearson Year 8 End of Year Exam - House of J&S Secure Proctor</title>
+    
+    <!-- Professional Styling and Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pearson: {
+                            blue: '#007fa3',
+                            dark: '#004b61',
+                            accent: '#ffb81c',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Anti-Copy and Selection Blocking */
+        * {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        input, textarea, select {
+            -webkit-user-select: text !important;
+            -ms-user-select: text !important;
+            user-select: text !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen font-sans antialiased selection:bg-pearson-blue selection:text-white">
+
+    <!-- SECURE EXAM HEADER -->
+    <header class="bg-pearson-dark text-white sticky top-0 z-50 shadow-md border-b-4 border-pearson-accent">
+        <div class="max-w-7xl mx-auto px-4 py-3 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-4">
+                <!-- House of J&S Custom Styled Logo Image with Fallback -->
+                <div class="bg-white p-1 rounded-xl shadow-inner border border-pearson-accent flex items-center justify-center">
+                    <img src="logo1.png" onerror="this.onerror=null; this.src='https://placehold.co/150x150/004b61/ffb81c?text=J%26S';" alt="House of J&S Logo" class="w-12 h-12 object-contain rounded-lg">
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">House of J&S Computer Training Center</h1>
+                    <p class="text-xs text-cyan-200 uppercase tracking-wider font-semibold">Pearson Year 8 Lower Secondary Assessment</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="bg-red-600 text-white text-xs font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 animate-pulse shadow-sm" id="proctor-badge-element">
+                    <span class="w-2 h-2 rounded-full bg-white"></span> SECURE ACTIVE PROCTOR
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- STEP 1: GATEKEEPER PASSCODE ACCESS CONTROL -->
+    <section id="gatekeeper-stage" class="max-w-xl mx-auto my-12 px-4 sm:my-20">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden relative">
+            <div class="h-2 bg-gradient-to-r from-pearson-blue to-pearson-accent"></div>
+            <div class="p-8 sm:p-10">
+                <!-- Centered Logo Image for Login Gatekeeper -->
+                <div class="flex justify-center mb-6">
+                    <img src="logo1.png" onerror="this.onerror=null; this.src='https://placehold.co/300x300/004b61/ffb81c?text=House+of+J%26S';" alt="House of J&S Training Center Logo" class="w-24 h-24 object-contain rounded-2xl shadow-md border-2 border-pearson-accent p-1 bg-white">
+                </div>
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-extrabold text-pearson-dark">Pearson Authorized Access</h2>
+                    <p class="text-slate-500 mt-2 text-sm sm:text-base">House of J&S Assessment Engine - Year 8 End of Year Exam</p>
+                </div>
+                
+                <form id="access-form" onsubmit="verifyExamAccess(event)" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2" for="reg-name"><i class="fa-solid fa-signature text-slate-400 mr-1"></i> Student Full Name</label>
+                        <input type="text" id="reg-name" required placeholder="Enter student full name" autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-pearson-blue focus:ring-4 focus:ring-blue-100 outline-none transition-all duration-200 text-base">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2" for="reg-id"><i class="fa-solid fa-fingerprint text-slate-400 mr-1"></i> Candidate ID / Roll No</label>
+                        <input type="text" id="reg-id" required placeholder="Enter Candidate ID / Roll Number" autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-pearson-blue focus:ring-4 focus:ring-blue-100 outline-none transition-all duration-200 text-base">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2" for="reg-password"><i class="fa-solid fa-key text-slate-400 mr-1"></i> Exam Access Code (Provided by Teacher)</label>
+                        <input type="password" id="reg-password" required placeholder="Enter Access Code" autocomplete="off"
+                            class="w-full px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-pearson-blue focus:ring-4 focus:ring-blue-100 outline-none transition-all duration-200 text-base">
+                      
+                    </div>
+                    <button type="submit" 
+                        class="w-full py-4 bg-pearson-blue hover:bg-pearson-dark text-white rounded-xl font-bold text-lg transition-all duration-200 shadow-md hover:shadow-lg flex items-center justify-center gap-2 transform active:scale-[0.98]">
+                        Authorize & Enter Fullscreen Exam <i class="fa-solid fa-right-to-bracket text-sm"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- STEP 2: ACTIVE PROCTORED TESTING ENVIRONMENT -->
+    <div id="exam-environment-stage" class="hidden max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Left Side: Interactive Exam Papers -->
+            <form id="secure-exam-form" onsubmit="initiateSubmitConfirmation(event)" novalidate class="lg:col-span-3">
+                <div class="space-y-8">
+                    
+                    <!-- SECTION 1: Multiple Choice Questions (20 Marks) -->
+                    <div class="bg-gradient-to-r from-pearson-blue to-pearson-dark text-white rounded-2xl p-6 shadow-md flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold">Section 1: Multiple Choice Questions</h2>
+                            <p class="text-xs text-cyan-100 mt-1">Select the most correct answer for each query.</p>
+                        </div>
+                        <span class="bg-white/20 text-white font-bold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">20 Marks</span>
+                    </div>
+
+                    <!-- MCQ Q1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q1">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">1.</span>
+                            <span>What is the main difference between a bitmap and a vector graphic?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q1" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Bitmaps use pixels, vectors use coordinates.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q1" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Bitmaps can be scaled, vectors cannot.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q1" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Bitmaps are always smaller in file size.</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q1" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Vectors cannot be edited.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q2">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">2.</span>
+                            <span>Which color depth allows for the most colors?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q2" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) 1-bit</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q2" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) 8-bit</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q2" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) 24-bit</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q2" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) 4-bit</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q3">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">3.</span>
+                            <span>What does "DPI" stand for in image resolution?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q3" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Data Per Inch</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q3" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Dots Per Inch</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q3" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Digital Pixel Index</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q3" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Dimension Pixel Inch</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q4 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q4">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">4.</span>
+                            <span>Which compression method allows the original file to be restored exactly?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q4" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Lossy</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q4" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Lossless</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q4" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) RLE (Run Length Encoding)</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q4" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Both b and c</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q5 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q5">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">5.</span>
+                            <span>What is the binary for the denary number 2?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q5" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) 01</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q5" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) 10</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q5" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) 11</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q5" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) 00</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q6 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q6">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">6.</span>
+                            <span>Which device is considered "hardware"?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q6" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Operating System</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q6" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) A web browser</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q6" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) A motherboard</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q6" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) A spreadsheet</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q7 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q7">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">7.</span>
+                            <span>What is an "infographic"?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q7" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) A complex spreadsheet</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q7" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) A way to present information visually</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q7" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) A type of computer virus</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q7" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) A programming language</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q8 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q8">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">8.</span>
+                            <span>In Python, what does the `fd()` command do in the turtle module?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q8" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Moves the turtle backward</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q8" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Moves the turtle forward</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q8" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Turns the turtle right</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q8" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Lifts the pen</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q9 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q9">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">9.</span>
+                            <span>What is a "syntax error"?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q9" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) A mistake in the program design</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q9" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) A mistake that causes the program to stop running</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q9" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) An incorrect output</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q9" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) A problem with the computer hardware</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q10 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q10">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">10.</span>
+                            <span>What does the `COUNTIF` function do in a spreadsheet?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q10" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Counts all cells</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q10" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Counts cells based on specific criteria</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q10" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Adds up numbers</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q10" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium) ">d) Finds the average</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q11-20 Simplified for compact display but fully functional -->
+                    <!-- MCQ Q11 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q11">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">11.</span>
+                            <span>Which of the following is a wireless technology?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q11" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Ethernet</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q11" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Bluetooth</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q11" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) USB</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q11" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) VGA</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q12 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q12">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">12.</span>
+                            <span>What is a "data breach"?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q12" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Accessing stored data without permission</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q12" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Turning off a computer</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q12" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Updating software</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q12" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Sending an email</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q13 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q13">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">13.</span>
+                            <span>Which software type is an "Operating System"?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q13" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Photoshop</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q13" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Windows</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q13" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Antivirus</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q13" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Excel</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q14 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q14">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">14.</span>
+                            <span>What is a "chatbot"?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q14" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) A hardware device</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q14" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) A program simulating conversation</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q14" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) A file type</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q14" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) A network cable</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q15 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q15">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">15.</span>
+                            <span>What is "bandwidth"?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q15" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Amount of data sent in one second</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q15" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Speed of a processor</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q15" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Storage capacity</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q15" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Image resolution</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q16 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q16">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">16.</span>
+                            <span>Which of the following is a "utility" program?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q16" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Word processor</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q16" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Disk defragmentation</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q16" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Web browser</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q16" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Video editor</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q17 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q17">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">17.</span>
+                            <span>What is the role of a DNS server?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q17" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Links domain names to IP addresses</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q17" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Stores website files</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q17" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Provides internet access</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q17" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Protects against viruses</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q18 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q18">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">18.</span>
+                            <span>What is a "variable" in programming?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q18" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) A fixed number</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q18" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) A name assigned to a value or string</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q18" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) A list of commands</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q18" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) An error message</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q19 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q19">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">19.</span>
+                            <span>Which tool is used to remove a virus?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q19" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) Firewall</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q19" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) Antivirus software</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q19" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) Compression tool</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q19" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) Compression</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- MCQ Q20 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 question-card" data-qtype="mcq" data-qid="q20">
+                        <div class="flex gap-3 text-base sm:text-lg font-bold text-slate-800 mb-4">
+                            <span class="text-pearson-blue font-black">20.</span>
+                            <span>What is a "template" in spreadsheets?</span>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 options-list">
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q20" value="a" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">a) A complex formula</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q20" value="b" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">b) A list of predesigned spreadsheets</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q20" value="c" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">c) A graphical chart</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 rounded-xl border border-slate-200 hover:border-pearson-blue hover:bg-slate-50 cursor-pointer transition-all duration-150 mcq-option">
+                                <input type="radio" name="q20" value="d" class="w-5 h-5 text-pearson-blue border-slate-300 focus:ring-pearson-blue">
+                                <span class="text-sm font-medium">d) A sorting tool</span>
+                            </label>
+                        </div>
+                    </div>
+
+
+                    <!-- SECTION 2: Fill in the Blanks (10 Marks) -->
+                    <div class="bg-gradient-to-r from-pearson-blue to-pearson-dark text-white rounded-2xl p-6 shadow-md flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold">Section 2: Fill in the Blanks</h2>
+                            <p class="text-xs text-cyan-100 mt-1">Provide correct single-word terminology inside context inputs.</p>
+                        </div>
+                        <span class="bg-white/20 text-white font-bold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">10 Marks</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-6" id="blanks-wrapper-card">
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">1.</span>
+                                <span>A bitmap image is made up of dots, or </span>
+                                <input type="text" id="blank1" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span>.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank1"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">2.</span>
+                                <input type="text" id="blank2" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> is the reduction of the file size of any type of computer file.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank2"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">3.</span>
+                                <span>The </span>
+                                <input type="text" id="blank3" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> is the main circuit board that all other devices are connected to.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank3"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">4.</span>
+                                <input type="text" id="blank4" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> data is information you have collected yourself.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank4"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">5.</span>
+                                <input type="text" id="blank5" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> is the use of loops or repeated actions in a program.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank5"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">6.</span>
+                                <input type="text" id="blank6" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> are programs we use on a day-to-day basis.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank6"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">7.</span>
+                                <span>A </span>
+                                <input type="text" id="blank7" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> is a computer program designed to simulate a two-way conversation.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank7"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">8.</span>
+                                <input type="text" id="blank8" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> occurs when too many users are accessing the same network.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank8"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">9.</span>
+                                <span>A </span>
+                                <input type="text" id="blank9" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> is a document that allows the entering of numerical data.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank9"></div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 p-4 bg-slate-50 rounded-xl border border-slate-150/80">
+                            <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base font-semibold text-slate-800">
+                                <span class="text-pearson-blue font-bold mr-1">10.</span>
+                                <input type="text" id="blank10" autocomplete="off" class="px-3 py-1.5 border-b-2 border-pearson-blue focus:border-cyan-500 bg-transparent outline-none w-44 font-bold text-center text-pearson-dark transition-colors duration-250">
+                                <span> is the programming language used to create web content.</span>
+                            </div>
+                            <div class="correction-space text-xs" id="correction-blank10"></div>
+                        </div>
+                    </div>
+
+
+                    <!-- SECTION 3: Matching (10 Marks) -->
+                    <div class="bg-gradient-to-r from-pearson-blue to-pearson-dark text-white rounded-2xl p-6 shadow-md flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold">Section 3: Match the Terms</h2>
+                            <p class="text-xs text-cyan-100 mt-1">Link each Column A term to Column B definitions using selectors.</p>
+                        </div>
+                        <span class="bg-white/20 text-white font-bold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">10 Marks</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <h3 class="text-sm font-bold text-pearson-dark uppercase tracking-wider border-b pb-2 mb-4">Column A (Terms)</h3>
+                                
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">1. Pixel</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match1">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">2. CPU</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match2">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">3. RAM</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match3">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">4. RLE</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match4">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">5. GUI</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match5">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">6. NFC</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match6">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">7. Binary</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match7">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">8. ISP</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match8">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">9. Coding</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match9">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl border border-slate-200 match-node">
+                                    <span class="font-semibold text-slate-800">10. Filter</span>
+                                    <select class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg font-bold text-pearson-blue outline-none focus:border-pearson-blue match-selector" id="match10">
+                                        <option value="">Select</option>
+                                        <option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option><option value="I">I</option><option value="J">J</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h3 class="text-sm font-bold text-pearson-dark uppercase tracking-wider border-b pb-2 mb-4">Column B (Definitions)</h3>
+                                
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>A.</strong> Brain of the computer</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>B.</strong> Short for picture elements</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>C.</strong> Lossless compression method</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>D.</strong> Short-term memory</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>E.</strong> On-screen display with icons</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>F.</strong> Short-range wireless</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>G.</strong> Base 2 system</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>H.</strong> Provides internet access</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>I.</strong> Process of creating algorithms</div>
+                                <div class="p-3 bg-slate-100 rounded-xl border-l-4 border-pearson-blue text-xs sm:text-sm text-slate-700"><strong>J.</strong> Displaying data meeting criteria</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- SECTION 4: Short Questions (30 Marks) -->
+                    <div class="bg-gradient-to-r from-pearson-blue to-pearson-dark text-white rounded-2xl p-6 shadow-md flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold">Section 4: Short Answer Questions</h2>
+                            <p class="text-xs text-cyan-100 mt-1">Answer with concise academic definitions.</p>
+                        </div>
+                        <span class="bg-white/20 text-white font-bold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">30 Marks</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-6">
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">1. Define a "vector graphic" and give one advantage.</p>
+                            <textarea id="short1" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="State your definition and advantage clearly..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short1"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">2. Explain the purpose of a "firewall".</p>
+                            <textarea id="short2" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short2"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">3. What is the difference between "primary" and "secondary" data?</p>
+                            <textarea id="short3" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short3"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">4. Explain how "Lossy" compression works.</p>
+                            <textarea id="short4" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short4"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">5. What are the three main components of a data packet?</p>
+                            <textarea id="short5" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short5"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">6. Define "iteration" in programming.</p>
+                            <textarea id="short6" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short6"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">7. Why is "binary" essential for computers?</p>
+                            <textarea id="short7" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short7"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">8. What is the difference between an "Internet" and the "World Wide Web"?</p>
+                            <textarea id="short8" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short8"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">9. Explain what a "logic error" is.</p>
+                            <textarea id="short9" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short9"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">10. Describe how a "template" helps in spreadsheet design.</p>
+                            <textarea id="short10" class="w-full h-28 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Type your answer here..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-short10"></div>
+                        </div>
+                    </div>
+
+
+                    <!-- SECTION 5: Long Questions (30 Marks) -->
+                    <div class="bg-gradient-to-r from-pearson-blue to-pearson-dark text-white rounded-2xl p-6 shadow-md flex justify-between items-center">
+                        <div>
+                            <h2 class="text-xl font-bold">Section 5: Essay & Long Questions</h2>
+                            <p class="text-xs text-cyan-100 mt-1">Provide elaborate analytical discussions.</p>
+                        </div>
+                        <span class="bg-white/20 text-white font-bold px-4 py-1.5 rounded-full text-xs tracking-wider uppercase">30 Marks</span>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 space-y-6">
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">1. Compare and contrast Bitmaps and Vector graphics. When would you use each?</p>
+                            <textarea id="long1" class="w-full h-44 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Write a detailed comparative analysis..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-long1"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">2. Explain how to calculate the file size of a simple image. Use an example calculation.</p>
+                            <textarea id="long2" class="w-full h-44 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Show detailed steps, formula and example calculation..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-long2"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">3. Describe the impact of technology on the environment and how we can reduce e-waste.</p>
+                            <textarea id="long3" class="w-full h-44 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Provide thorough discussion points..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-long3"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">4. Discuss the ethics of surveillance technology. Include both arguments for and against.</p>
+                            <textarea id="long4" class="w-full h-44 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Present both perspectives clearly..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-long4"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">5. Explain the purpose of "sub-programs" in programming and provide an example of how they save time.</p>
+                            <textarea id="long5" class="w-full h-44 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="Explain algorithms, reusability and give mock code sample..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-long5"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <p class="font-bold text-slate-800">6. You are designing an online advertisement. Describe three design tips to make it effective.</p>
+                            <textarea id="long6" class="w-full h-44 p-4 bg-slate-50 border-2 border-slate-200 focus:border-pearson-blue rounded-xl outline-none transition-all duration-150 text-sm focus:ring-4 focus:ring-blue-100" placeholder="List and explain three design rules..."></textarea>
+                            <div class="text-xs font-semibold p-1.5 rounded-md hidden auto-grade-feedback" id="feedback-long6"></div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Actions -->
+                    <div class="py-8 flex justify-center">
+                        <button type="submit" 
+                            class="px-10 py-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-lg transition-all duration-200 shadow-md hover:shadow-lg flex items-center gap-2 transform active:scale-95">
+                            Submit Pearson Exam Final <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+            <!-- Right Sidebar: Fixed Proctoring Widgets -->
+            <aside class="space-y-6">
+                <div class="sticky top-24 space-y-6">
+                    <!-- Timer Card -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left"></i> Remaining Time</h4>
+                        <div class="text-4xl font-extrabold text-slate-800 font-mono text-center tracking-tight" id="clock-timer">60:00</div>
+                    </div>
+
+                    <!-- Security Tracker -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h4 class="text-xs font-bold text-red-500 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> Security Tracker</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center font-bold text-sm text-slate-700">
+                                <span>Tab Focus Violations:</span>
+                                <span id="violation-count-label" class="text-red-600 text-lg font-black">0/3</span>
+                            </div>
+                            <div class="flex gap-2">
+                                <div class="w-full h-3 rounded-full bg-slate-200 transition-colors duration-300" id="v-dot-1"></div>
+                                <div class="w-full h-3 rounded-full bg-slate-200 transition-colors duration-300" id="v-dot-2"></div>
+                                <div class="w-full h-3 rounded-full bg-slate-200 transition-colors duration-300" id="v-dot-3"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 leading-relaxed bg-red-50 p-3 rounded-lg border border-red-100">
+                                *WARNING: Minimizing your browser page or changing active tabs triggers an alarm. Settle on 3 violations invokes automatic exam submit.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Candidate Details -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 flex items-center gap-2"><i class="fa-solid fa-id-card"></i> Candidate Details</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between border-b pb-2"><span class="text-slate-500">Name:</span> <strong id="sw-name" class="text-slate-800">...</strong></div>
+                            <div class="flex justify-between border-b pb-2"><span class="text-slate-500">Candidate ID:</span> <strong id="sw-id" class="text-slate-800 font-mono">...</strong></div>
+                            <div class="flex justify-between border-b pb-2"><span class="text-slate-500">Standard:</span> <strong class="text-slate-800">Pearson Year 8 Core</strong></div>
+                            <div class="flex justify-between items-center"><span class="text-slate-500">Proctoring:</span> <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full"><i class="fa-solid fa-circle text-[8px] mr-1"></i> Active</span></div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </div>
+
+    <!-- STEP 3: RESULTS AND PRINTABLE PERFORMANCE TRANSCRIPT (Hidden) -->
+    <section id="results-dashboard-stage" class="hidden max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden p-8 sm:p-12 text-center">
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-emerald-600 flex items-center justify-center gap-2 mb-2"><i class="fa-solid fa-circle-check"></i> Assessment Completed</h1>
+            <p class="text-slate-500 max-w-lg mx-auto text-sm sm:text-base mb-10">Your session metrics have been analyzed and automated scoring is compiled successfully.</p>
+
+            <!-- Dynamic Candidate Performance Badge Grid -->
+            <div class="bg-gradient-to-r from-pearson-dark to-pearson-blue text-white rounded-3xl p-8 text-left shadow-lg mb-10 border border-pearson-accent">
+                <div class="border-b border-white/20 pb-4 mb-6">
+                    <h2 class="text-xl font-bold text-pearson-accent flex items-center gap-2"><i class="fa-solid fa-id-card-clip"></i> OFFICIAL PERFORMANCE REPORT</h2>
+                    <p class="text-xs text-cyan-200 uppercase tracking-wide font-semibold mt-0.5">Pearson Lower Secondary End of Year Evaluation</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-3">
+                        <div>
+                            <span class="text-xs text-slate-300">Candidate Name:</span>
+                            <div id="res-student-name" class="text-xl sm:text-2xl font-black">Candidate Name</div>
+                        </div>
+                        <div>
+                            <span class="text-xs text-slate-300">Candidate ID / Roll No:</span>
+                            <div id="res-student-id" class="text-lg font-bold font-mono">Roll Number</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-black/25 p-6 rounded-2xl border border-white/10 text-center flex flex-col justify-center items-center">
+                        <span class="text-xs uppercase tracking-widest text-cyan-200 font-bold">Auto-Graded Core Score</span>
+                        <div id="res-final-score" class="text-4xl sm:text-5xl font-black text-white my-2">0 / 100</div>
+                        <span id="res-grade-badge" class="text-xs font-black bg-pearson-accent text-pearson-dark px-4 py-1.5 rounded-full uppercase tracking-wider">GRADE: Pending</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade Breakdown & Descriptive text -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch mb-10">
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-center items-center">
+                    <div class="w-24 h-24 rounded-full bg-blue-50 border-4 border-pearson-blue flex flex-col justify-center items-center mb-2">
+                        <span id="final-graded-score" class="text-2xl font-black text-pearson-dark">0/100</span>
+                        <span class="text-[9px] uppercase font-bold text-slate-400">Total</span>
+                    </div>
+                    <span class="text-xs font-bold text-slate-500">Graded Marks</span>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 md:col-span-2 text-left flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-base font-bold text-pearson-dark flex items-center gap-1.5"><i class="fa-solid fa-chart-line"></i> Objective Evaluation Breakdown</h3>
+                        <p class="text-xs text-slate-500 mt-1 mb-4 leading-relaxed">
+                            Section 1 (MCQ), Section 2 (Blanks), Section 3 (Matching), Section 4 (Short Answers) and Section 5 (Long Answers) have been fully graded by the Pearson Automated Keyword-Match AI Engine out of 100 total marks.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-5 gap-1.5 bg-white p-3 rounded-xl border text-center text-[10px]">
+                        <div>
+                            <span class="text-[9px] text-slate-400 block uppercase font-bold">MCQ (20)</span>
+                            <strong id="score-breakdown-mcq" class="text-xs font-extrabold text-slate-700">0/20</strong>
+                        </div>
+                        <div class="border-l px-1">
+                            <span class="text-[9px] text-slate-400 block uppercase font-bold">Blanks (10)</span>
+                            <strong id="score-breakdown-blanks" class="text-xs font-extrabold text-slate-700">0/10</strong>
+                        </div>
+                        <div class="border-l px-1">
+                            <span class="text-[9px] text-slate-400 block uppercase font-bold">Match (10)</span>
+                            <strong id="score-breakdown-match" class="text-xs font-extrabold text-slate-700">0/10</strong>
+                        </div>
+                        <div class="border-l px-1">
+                            <span class="text-[9px] text-slate-400 block uppercase font-bold">Short (30)</span>
+                            <strong id="score-breakdown-short" class="text-xs font-extrabold text-slate-700">0/30</strong>
+                        </div>
+                        <div class="border-l px-1">
+                            <span class="text-[9px] text-slate-400 block uppercase font-bold">Long (30)</span>
+                            <strong id="score-breakdown-long" class="text-xs font-extrabold text-slate-700">0/30</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Pearson Certificate Form -->
+            <div class="border-8 border-double border-pearson-dark p-6 sm:p-10 rounded-2xl bg-[#fffdf9] shadow-inner mb-10 text-center relative" id="pearson-transcript-cert">
+                <!-- Background Seal Watermark Placeholder -->
+                <div class="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+                    <img src="logo1.png" onerror="this.onerror=null; this.src='https://placehold.co/500x500/004b61/ffffff?text=J%26S';" alt="Watermark Seal" class="w-80 h-80 object-contain">
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-center border-b-2 border-pearson-dark pb-4 mb-8 gap-4 relative z-10">
+                    <div class="text-left flex items-center gap-3">
+                        <img src="logo1.png" onerror="this.onerror=null; this.src='https://placehold.co/100x100/004b61/ffb81c?text=J%26S';" alt="Cert Logo" class="w-10 h-10 object-contain rounded-lg border border-pearson-dark">
+                        <div>
+                            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-pearson-dark tracking-wide">Pearson Edexcel</h2>
+                            <p class="text-[9px] uppercase tracking-widest font-black text-pearson-blue mt-0.5">International Assessment Authority</p>
+                        </div>
+                    </div>
+                    <span class="text-sm font-black text-pearson-accent bg-pearson-dark px-3 py-1.5 rounded-lg uppercase tracking-wider">Year 8 Lower Secondary</span>
+                </div>
+
+                <p class="font-serif italic text-lg sm:text-xl text-slate-600 mb-6 relative z-10">Certification of Examination Achievement</p>
+                <p class="text-xs uppercase text-slate-400 tracking-widest font-bold relative z-10">This document verifies that candidate</p>
+                
+                <h3 id="cert-candidate-name" class="font-serif text-2xl sm:text-3xl font-extrabold text-pearson-blue underline my-4 relative z-10">Candidate Name</h3>
+                
+                <p class="text-xs uppercase text-slate-400 tracking-widest font-bold relative z-10">has sat and completed the formal timed sitting of</p>
+                <p class="text-sm sm:text-base font-extrabold text-slate-700 mt-2 mb-6 relative z-10">Pearson Edexcel Year 8 End of Year Computing/ICT Examination</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-100 p-4 rounded-xl text-left text-xs text-slate-600 font-medium max-w-2xl mx-auto relative z-10">
+                    <div>Candidate ID: <strong id="cert-candidate-id" class="text-slate-800 font-mono">...</strong></div>
+                    <div class="sm:text-center">Graded Score: <strong id="cert-graded-score" class="text-slate-800">...</strong></div>
+                    <div class="sm:text-right">Proctor Clearance: <strong id="cert-security-status" class="text-emerald-600">CLEARED / SECURE</strong></div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-between items-end mt-12 pt-6 border-t border-dashed gap-6 relative z-10">
+                    <div class="text-left space-y-1">
+                        <p class="text-[10px] text-slate-400 font-mono">Hash Verification: <span id="cert-hash" class="font-semibold text-slate-600">...</span></p>
+                        <p class="text-[10px] text-slate-400">Exam Center: <strong>House of J&S Center (Yangon)</strong></p>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="text-right">
+                            <p class="font-serif text-sm font-extrabold text-pearson-dark border-b pb-1">Examiner Signature Board</p>
+                            <p class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mt-1">Pearson Edexcel Assessment Unit</p>
+                        </div>
+                        <!-- Official Verification Stamp -->
+                        <img src="logo1.png" onerror="this.onerror=null; this.src='https://placehold.co/150x150/ffffff/ef4444?text=PASSED';" alt="Official Stamp" class="w-16 h-16 object-contain rounded-full border-2 border-red-500 p-0.5 opacity-80 transform rotate-12">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Print Actions & Review Options -->
+            <div class="flex flex-wrap justify-center gap-4">
+                <button onclick="window.print()" class="px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2 text-sm transform active:scale-95">
+                    Print Performance Certificate <i class="fa-solid fa-print"></i>
+                </button>
+                <button onclick="scrollAndReviewPaper()" class="px-6 py-3 bg-pearson-blue hover:bg-pearson-dark text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2 text-sm transform active:scale-95">
+                    Review Scored Question Paper <i class="fa-solid fa-file-signature"></i>
+                </button>
+                <button onclick="revealEssayResponses()" class="px-6 py-3 bg-pearson-dark hover:bg-slate-900 text-white font-bold rounded-xl shadow-md transition-all flex items-center gap-2 text-sm transform active:scale-95">
+                    Review Written Essays <i class="fa-solid fa-file-invoice"></i>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- STEP 4: TEACHER EVALUATION MANIFEST DISPLAY -->
+    <section id="essay-manifest-stage" class="hidden max-w-4xl mx-auto px-4 py-12">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 p-8 sm:p-12">
+            <h2 class="text-2xl font-extrabold text-pearson-dark border-b pb-4 mb-6 flex items-center gap-2">
+                <i class="fa-solid fa-feather-pointed"></i> Written Essay Submission Manifest
+            </h2>
+            
+            <div id="essay-manifest-content" class="space-y-6"></div>
+            
+            <div class="mt-8 pt-6 border-t flex flex-wrap justify-end gap-4">
+                <button onclick="window.print()" class="px-6 py-3 bg-slate-800 hover:bg-slate-900 text-white font-bold rounded-xl shadow-md text-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-print"></i> Print Essay Sheets
+                </button>
+                <button onclick="returnToCertificate()" class="px-6 py-3 bg-pearson-dark hover:bg-slate-900 text-white font-bold rounded-xl shadow-md text-sm transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-circle-arrow-left"></i> Back to Certificate
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCTOR SECURITY TRIGGER WARNING MODAL -->
+    <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[1000] flex justify-center items-center p-4 transition-opacity duration-300 pointer-events-none opacity-0" id="cheater-warning-modal">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full border-2 border-red-500 text-center transform scale-90 transition-transform duration-300">
+            <i class="fa-solid fa-triangle-exclamation text-red-500 text-5xl mb-4 animate-bounce"></i>
+            <h3 class="text-xl font-bold text-slate-800 mb-2" id="alert-title">Proctoring Alert</h3>
+            <p class="text-slate-500 text-sm mb-6" id="alert-desc">
+                Security Sandbox violation detected. Switching tabs or leaving fullscreen mode is strictly prohibited under Pearson regulations.
+            </p>
+            <button onclick="resumeProctorExam()" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                Resume Assessment Safely <i class="fa-solid fa-play"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOM NOTIFICATION MODAL -->
+    <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[1000] flex justify-center items-center p-4 transition-opacity duration-300 pointer-events-none opacity-0" id="custom-alert-modal">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full border-2 border-pearson-blue text-center transform scale-90 transition-transform duration-300">
+            <i class="fa-solid fa-circle-info text-pearson-blue text-5xl mb-4"></i>
+            <h3 class="text-xl font-bold text-slate-800 mb-2" id="custom-alert-title">Notification</h3>
+            <p class="text-slate-500 text-sm mb-6" id="custom-alert-desc">...</p>
+            <button onclick="closeCustomAlert()" class="w-full py-3 bg-pearson-blue hover:bg-pearson-dark text-white font-bold rounded-xl transition-all">OK</button>
+        </div>
+    </div>
+
+    <!-- CUSTOM CONFIRMATION SUBMIT MODAL -->
+    <div class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[1000] flex justify-center items-center p-4 transition-opacity duration-300 pointer-events-none opacity-0" id="custom-confirm-modal">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full border-2 border-pearson-accent text-center transform scale-90 transition-transform duration-300">
+            <i class="fa-solid fa-circle-question text-pearson-accent text-5xl mb-4"></i>
+            <h3 class="text-xl font-bold text-slate-800 mb-2">Finalize Submission?</h3>
+            <p class="text-slate-500 text-sm mb-6">Are you sure you want to finalize and submit your Pearson exam sheet? This action cannot be undone and will lock your responses.</p>
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="confirmAndSubmitExam()" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold transition-all">Yes, Submit</button>
+                <button onclick="closeCustomConfirm()" class="py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl font-bold transition-all">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT EXAM ENGINE & REAL-TIME PROCTORING SANDBOX -->
+    <script>
+        // Global variables
+        let examTimerSeconds = 3600; // 1 hour
+        let countdownTimerInterval = null;
+        let tabBlurViolations = 0;
+        let isExamActive = false;
+        let candidateProfile = {};
+        let audioContextInstance = null;
+
+        // Accurate marking scheme configuration
+        const CORRECT_KEYS = {
+            mcq: {
+                q1: 'a', q2: 'c', q3: 'b', q4: 'd', q5: 'b',
+                q6: 'c', q7: 'b', q8: 'b', q9: 'b', q10: 'b',
+                q11: 'b', q12: 'a', q13: 'b', q14: 'b', q15: 'a',
+                q16: 'b', q17: 'a', q18: 'b', q19: 'b', q20: 'b'
+            },
+            blanks: {
+                blank1: ['pixels', 'pixel'],
+                blank2: ['compression'],
+                blank3: ['motherboard'],
+                blank4: ['primary'],
+                blank5: ['iteration', 'loops', 'looping'],
+                blank6: ['application software', 'applications', 'apps', 'application'],
+                blank7: ['chatbot', 'chat bot'],
+                blank8: ['network congestion', 'congestion'],
+                blank9: ['spreadsheet'],
+                blank10: ['html']
+            },
+            matching: {
+                match1: 'B', match2: 'A', match3: 'D', match4: 'C', match5: 'E',
+                match6: 'F', match7: 'G', match8: 'H', match9: 'I', match10: 'J'
+            },
+            shortKeywords: {
+                short1: ['formula', 'scale', 'math', 'coordinate', 'quality', 'line', 'curve', 'infinitely', 'vector'], // vector graphic definition & advantage
+                short2: ['security', 'traffic', 'block', 'unauthorized', 'filter', 'packet', 'network', 'hack', 'access'], // firewall purpose
+                short3: ['first-hand', 'yourself', 'own', 'survey', 'second-hand', 'internet', 'existing', 'someone else', 'book'], // primary vs secondary
+                short4: ['discard', 'remove', 'permanent', 'quality', 'reduce', 'throw away', 'unnoticeable', 'compression'], // lossy compression
+                short5: ['header', 'payload', 'trailer', 'body', 'destination', 'sender', 'checksum', 'packet'], // data packet components
+                short6: ['loop', 'repeat', 'repetition', 'cycle', 'while', 'for', 'condition', 'structure'], // iteration definition
+                short7: ['transistor', 'switch', 'on', 'off', '0', '1', 'voltage', 'circuit', 'state', 'hardware'], // why binary essential
+                short8: ['hardware', 'network', 'infrastructure', 'web', 'page', 'document', 'http', 'software', 'link'], // internet vs www
+                short9: ['runs', 'crash', 'incorrect', 'unexpected', 'wrong', 'math', 'output', 'computational'], // logic error definition
+                short10: ['format', 'layout', 'pre-designed', 'reusable', 'time', 'consistency', 'standard', 'save'] // spreadsheet template
+            },
+            longKeywords: {
+                long1: ['pixel', 'grid', 'dot', 'formula', 'math', 'resolution', 'scalable', 'photo', 'logo', 'compress', 'detail', 'zoom'], // Bitmap vs Vector comparison
+                long2: ['resolution', 'width', 'height', 'color depth', 'bit', 'byte', 'multiply', 'divide', '8', 'size', 'calculation', 'example'], // File size calculation explanation
+                long3: ['landfill', 'toxic', 'lead', 'mercury', 'recycle', 'e-waste', 'donate', 'dispose', 'carbon', 'energy', 'footprint'], // Tech environmental impact
+                long4: ['privacy', 'security', 'safety', 'crime', 'tracking', 'abuse', 'power', 'freedom', 'government', 'ethics', 'camera', 'cctv'], // Surveillance ethics
+                long5: ['function', 'procedure', 'reusable', 'modular', 'organize', 'readability', 'time', 'parameter', 'debugging', 'code'], // Sub-programs purpose
+                long6: ['contrast', 'font', 'cta', 'action', 'simplicity', 'white space', 'layout', 'color', 'image', 'balance', 'attention'] // Online ad design rules
+            }
+        };
+
+        // Block Right-Click Context Menu
+        document.addEventListener('contextmenu', event => event.preventDefault());
+
+        // Keyboard proctor shortcut block triggers
+        document.addEventListener('keydown', function(event) {
+            // Block developer tools key (F12)
+            if (event.key === 'F12') {
+                event.preventDefault();
+                showAppAlert("System Sandbox Lock", "Inspect tools are deactivated for secure session proctoring.");
+                return false;
+            }
+            // Block Copy, Paste, Cut and Source Code View keyboard keys
+            if (event.ctrlKey && ['c', 'v', 'x', 'u', 's', 'p'].includes(event.key.toLowerCase())) {
+                event.preventDefault();
+                showAppAlert("Proctor Sandbox Notice", "Clipboard operations are completely locked inside this portal.");
+                return false;
+            }
+            // Block Developer Console shortcuts
+            if (event.ctrlKey && event.shiftKey && ['i', 'j', 'c'].includes(event.key.toLowerCase())) {
+                event.preventDefault();
+                showAppAlert("System Sandbox Lock", "Developer consoles are deactivated.");
+                return false;
+            }
+        });
+
+        // Block Drag and Drop
+        document.addEventListener('dragstart', event => event.preventDefault());
+        document.addEventListener('drop', event => event.preventDefault());
+
+        // Audio synthesizer generator for security alarm
+        function generateAudioSirenAlert() {
+            try {
+                if (!audioContextInstance) {
+                    audioContextInstance = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                let osc1 = audioContextInstance.createOscillator();
+                let osc2 = audioContextInstance.createOscillator();
+                let gainNode = audioContextInstance.createGain();
+
+                osc1.type = 'sawtooth';
+                osc2.type = 'sine';
+
+                osc1.frequency.setValueAtTime(587.33, audioContextInstance.currentTime);
+                osc2.frequency.setValueAtTime(880, audioContextInstance.currentTime);
+
+                osc1.frequency.linearRampToValueAtTime(1174.66, audioContextInstance.currentTime + 0.6);
+                osc2.frequency.linearRampToValueAtTime(440, audioContextInstance.currentTime + 0.6);
+
+                osc1.connect(gainNode);
+                osc2.connect(gainNode);
+                gainNode.connect(audioContextInstance.destination);
+
+                gainNode.gain.setValueAtTime(0.2, audioContextInstance.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContextInstance.currentTime + 1.2);
+
+                osc1.start();
+                osc2.start();
+
+                osc1.stop(audioContextInstance.currentTime + 1.3);
+                osc2.stop(audioContextInstance.currentTime + 1.3);
+            } catch (err) {
+                console.log("Audio contexts pending permissions.");
+            }
+        }
+
+        // Fullscreen activation API
+        function activateFullscreen() {
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(err => console.log(err));
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.msRequestFullscreen) {
+                elem.msRequestFullscreen();
+            }
+        }
+
+        // Focus and blur state tracking (Anti-tab cheat engine)
+        window.addEventListener('blur', function() {
+            if (isExamActive) {
+                executeBlurCheatViolation();
+            }
+        });
+
+        document.addEventListener('visibilitychange', function() {
+            if (isExamActive && document.visibilityState === 'hidden') {
+                executeBlurCheatViolation();
+            }
+        });
+
+        document.addEventListener('fullscreenchange', function() {
+            if (isExamActive && !document.fullscreenElement) {
+                executeBlurCheatViolation("WARNING: You exited Fullscreen mode! Stay locked inside this window.");
+            }
+        });
+
+        // App Alert Dialog Modals helpers
+        function showAppAlert(title, message) {
+            document.getElementById('custom-alert-title').innerText = title;
+            document.getElementById('custom-alert-desc').innerText = message;
+            
+            const m = document.getElementById('custom-alert-modal');
+            m.classList.remove('pointer-events-none', 'opacity-0');
+            m.classList.add('opacity-100');
+            m.firstElementChild.classList.remove('scale-90');
+            m.firstElementChild.classList.add('scale-100');
+        }
+
+        function closeCustomAlert() {
+            const m = document.getElementById('custom-alert-modal');
+            m.classList.add('pointer-events-none', 'opacity-0');
+            m.classList.remove('opacity-100');
+            m.firstElementChild.classList.add('scale-90');
+            m.firstElementChild.classList.remove('scale-100');
+        }
+
+        // Authorize profile and enter fullscreen environment
+        function verifyExamAccess(event) {
+            event.preventDefault();
+            
+            const nameField = document.getElementById('reg-name').value.trim();
+            const idField = document.getElementById('reg-id').value.trim();
+            const passwordField = document.getElementById('reg-password').value.trim();
+
+            if (passwordField !== "JS_PEARSON8") {
+                showAppAlert("Access Denied", "Invalid Access Code. Please contact the examiner at House of J&S.");
+                return;
+            }
+
+            candidateProfile.name = nameField;
+            candidateProfile.id = idField;
+            candidateProfile.timestamp = new Date();
+
+            document.getElementById('sw-name').innerText = candidateProfile.name;
+            document.getElementById('sw-id').innerText = candidateProfile.id;
+
+            document.getElementById('gatekeeper-stage').classList.add('hidden');
+            document.getElementById('exam-environment-stage').classList.remove('hidden');
+            
+            isExamActive = true;
+            activateFullscreen();
+            startCountdownTimer();
+        }
+
+        // Proctoring timer interval countdown
+        function startCountdownTimer() {
+            countdownTimerInterval = setInterval(() => {
+                examTimerSeconds--;
+                
+                let m = Math.floor(examTimerSeconds / 60);
+                let s = examTimerSeconds % 60;
+
+                const displayStr = (m < 10 ? '0' : '') + m + ":" + (s < 10 ? '0' : '') + s;
+                document.getElementById('clock-timer').innerText = displayStr;
+
+                if (examTimerSeconds <= 300) {
+                    document.getElementById('clock-timer').classList.add('text-red-500', 'animate-pulse');
+                }
+
+                if (examTimerSeconds <= 0) {
+                    clearInterval(countdownTimerInterval);
+                    forceAutoSubmitExam("Assessment window closed: Submitting current responses automatically.");
+                }
+            }, 1000);
+        }
+
+        // Violation scoring penalty engine
+        function executeBlurCheatViolation(customMessage) {
+            if (!isExamActive) return;
+            
+            tabBlurViolations++;
+            generateAudioSirenAlert();
+
+            document.getElementById('violation-count-label').innerText = `${tabBlurViolations}/3`;
+            const activeDot = document.getElementById(`v-dot-${tabBlurViolations}`);
+            if (activeDot) {
+                activeDot.classList.remove('bg-slate-200');
+                activeDot.classList.add('bg-red-500', 'shadow-[0_0_8px_rgba(239,68,68,0.5)]');
+            }
+
+            if (tabBlurViolations >= 3) {
+                forceAutoSubmitExam("TERMINATED: You exceeded the maximum focus violations allowed by Pearson rules. Your exam has been locked and auto-submitted with a penalty score of 0.");
+            } else {
+                showProctorAlertModal(customMessage);
+            }
+        }
+
+        // Show warnings modal custom styles
+        function showProctorAlertModal(customMessage) {
+            if(customMessage) {
+                document.getElementById('alert-desc').innerText = customMessage;
+            }
+            const modal = document.getElementById('cheater-warning-modal');
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.classList.add('opacity-100');
+            modal.firstElementChild.classList.remove('scale-90');
+            modal.firstElementChild.classList.add('scale-100');
+        }
+
+        function resumeProctorExam() {
+            const modal = document.getElementById('cheater-warning-modal');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modal.classList.remove('opacity-100');
+            modal.firstElementChild.classList.add('scale-90');
+            modal.firstElementChild.classList.remove('scale-100');
+            activateFullscreen();
+        }
+
+        // Force Submit Exam on cheating violation
+        function forceAutoSubmitExam(forcedMsg) {
+            isExamActive = false;
+            clearInterval(countdownTimerInterval);
+            
+            calculateExamAnswers(true); // Penalized submission (isForcedCheat = true)
+            disableAllInputs();
+
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(err => console.log(err));
+            }
+
+            const m = document.getElementById('cheater-warning-modal');
+            m.classList.add('pointer-events-none', 'opacity-0');
+
+            document.getElementById('exam-environment-stage').classList.add('hidden');
+            document.getElementById('results-dashboard-stage').classList.remove('hidden');
+
+            document.getElementById('cert-security-status').innerText = "SUSPENDED / AUTO-SUBMITTED (PENALTY: 0/100)";
+            document.getElementById('cert-security-status').className = "text-red-600 font-extrabold";
+
+            showAppAlert("Proctor System Lockout", forcedMsg || "Auto-grading has completed and your certificate is compiled.");
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Disable elements after submit to prevent post editing
+        function disableAllInputs() {
+            const inputs = document.querySelectorAll('input, textarea, select');
+            inputs.forEach(input => {
+                input.disabled = true;
+                input.classList.add('opacity-60', 'cursor-not-allowed', 'bg-slate-100');
+            });
+        }
+
+        // Safe and elegant auto-grading and answer key visual reveal
+        function calculateExamAnswers(isForcedCheat = false) {
+            let mcqScore = 0;
+            let blanksScore = 0;
+            let matchScore = 0;
+            let shortScore = 0;
+            let longScore = 0;
+
+            // 1. Grade MCQ Questions & Style Radios
+            for (let i = 1; i <= 20; i++) {
+                const questionCard = document.querySelector(`[data-qid="q${i}"]`);
+                if (!questionCard) continue;
+
+                const checkedOption = questionCard.querySelector(`input[name="q${i}"]:checked`);
+                const correctValue = CORRECT_KEYS.mcq[`q${i}`];
+
+                const options = questionCard.querySelectorAll('.mcq-option');
+                options.forEach(option => {
+                    const radio = option.querySelector('input');
+                    
+                    // Mark correct options green
+                    if (radio.value === correctValue) {
+                        option.className = "flex items-center gap-3 p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/70 text-emerald-900 font-bold mcq-option";
+                        const checkedSpan = document.createElement('span');
+                        checkedSpan.className = "text-emerald-600 ml-auto text-sm font-bold";
+                        checkedSpan.innerHTML = '<i class="fa-solid fa-circle-check"></i> Correct Answer';
+                        option.appendChild(checkedSpan);
+                    }
+                    // Mark incorrect checked options red
+                    if (checkedOption && checkedOption.value === radio.value && checkedOption.value !== correctValue) {
+                        option.className = "flex items-center gap-3 p-4 rounded-xl border-2 border-red-500 bg-red-50/70 text-red-900 font-bold mcq-option";
+                        const crossSpan = document.createElement('span');
+                        crossSpan.className = "text-red-600 ml-auto text-sm font-bold";
+                        crossSpan.innerHTML = '<i class="fa-solid fa-circle-xmark"></i> Incorrect';
+                        option.appendChild(crossSpan);
+                    }
+                });
+
+                if (!isForcedCheat && checkedOption && checkedOption.value === correctValue) {
+                    mcqScore++;
+                }
+            }
+
+            // 2. Grade Blanks Section
+            for (let i = 1; i <= 10; i++) {
+                const blankInput = document.getElementById(`blank${i}`);
+                if (!blankInput) continue;
+
+                const studentVal = blankInput.value.trim().toLowerCase();
+                const correctList = CORRECT_KEYS.blanks[`blank${i}`];
+                const correctionDiv = document.getElementById(`correction-blank${i}`);
+
+                if (!isForcedCheat && correctList.includes(studentVal)) {
+                    blanksScore++;
+                    blankInput.className = "px-3 py-1.5 border-b-2 border-emerald-500 bg-emerald-50 outline-none w-44 font-bold text-center text-emerald-800 rounded-md";
+                } else {
+                    if (studentVal !== "") {
+                        blankInput.className = "px-3 py-1.5 border-b-2 border-red-500 bg-red-50 outline-none w-44 font-bold text-center text-red-800 rounded-md";
+                    }
+                    if (correctionDiv) {
+                        correctionDiv.innerHTML = `<span class="inline-flex items-center gap-1.5 bg-red-50 border border-red-100 text-red-700 font-bold text-xs px-2.5 py-1 rounded-md mt-1"><i class="fa-solid fa-circle-xmark"></i> Correct: "${correctList[0]}"</span>`;
+                    }
+                }
+            }
+
+            // 3. Grade Matching Section Dropdowns
+            for (let i = 1; i <= 10; i++) {
+                const matchSelect = document.getElementById(`match${i}`);
+                if (!matchSelect) continue;
+
+                const selectedVal = matchSelect.value;
+                const correctVal = CORRECT_KEYS.matching[`match${i}`];
+                const termNode = matchSelect.closest('.match-node');
+
+                if (!isForcedCheat && selectedVal === correctVal) {
+                    matchScore++;
+                    matchSelect.className = "px-3 py-1.5 bg-emerald-50 border border-emerald-500 text-emerald-800 rounded-lg font-bold outline-none";
+                } else {
+                    if (selectedVal !== "") {
+                        matchSelect.className = "px-3 py-1.5 bg-red-50 border border-red-500 text-red-800 rounded-lg font-bold outline-none";
+                    }
+                    const correctionSpan = document.createElement('span');
+                    correctionSpan.className = "inline-flex items-center gap-1 text-[10px] bg-red-50 border border-red-100 text-red-700 font-bold px-2 py-0.5 rounded-md";
+                    correctionSpan.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Correct: ${correctVal}`;
+                    termNode.appendChild(correctionSpan);
+                }
+            }
+
+            // 4. Heuristic grading for Section 4 (Short Answers) - 10 questions, up to 3 marks each
+            for (let i = 1; i <= 10; i++) {
+                const ansText = (document.getElementById(`short${i}`)?.value || "").trim().toLowerCase();
+                const feedbackDiv = document.getElementById(`feedback-short${i}`);
+                if (!ansText) {
+                    if (feedbackDiv) {
+                        feedbackDiv.className = "text-xs font-semibold p-1.5 rounded-md bg-slate-100 text-slate-500 mt-2";
+                        feedbackDiv.innerHTML = "❌ No answer provided (0 / 3 marks)";
+                        feedbackDiv.classList.remove('hidden');
+                    }
+                    continue;
+                }
+
+                const expectedKeywords = CORRECT_KEYS.shortKeywords[`short${i}`];
+                let matches = [];
+                expectedKeywords.forEach(kw => {
+                    if (ansText.includes(kw)) {
+                        matches.push(kw);
+                    }
+                });
+
+                // Award up to 3 marks based on keyword count
+                let questionAwarded = Math.min(3, matches.length);
+                if (!isForcedCheat) {
+                    shortScore += questionAwarded;
+                }
+
+                if (feedbackDiv) {
+                    feedbackDiv.classList.remove('hidden');
+                    if (questionAwarded >= 2) {
+                        feedbackDiv.className = "text-xs font-semibold p-2 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 mt-2";
+                    } else if (questionAwarded === 1) {
+                        feedbackDiv.className = "text-xs font-semibold p-2 rounded-md bg-amber-50 border border-amber-200 text-amber-800 mt-2";
+                    } else {
+                        feedbackDiv.className = "text-xs font-semibold p-2 rounded-md bg-red-50 border border-red-200 text-red-800 mt-2";
+                    }
+                    feedbackDiv.innerHTML = `🌟 AI Grading Grade: ${isForcedCheat ? 0 : questionAwarded} / 3 Marks <br/> <span class="text-[10px] text-slate-500">Key terms recognized: ${matches.length > 0 ? matches.join(', ') : 'none'}</span>`;
+                }
+            }
+
+            // 5. Heuristic grading for Section 5 (Long Answers) - 6 questions, up to 5 marks each
+            for (let i = 1; i <= 6; i++) {
+                const ansText = (document.getElementById(`long${i}`)?.value || "").trim().toLowerCase();
+                const feedbackDiv = document.getElementById(`feedback-long${i}`);
+                if (!ansText) {
+                    if (feedbackDiv) {
+                        feedbackDiv.className = "text-xs font-semibold p-1.5 rounded-md bg-slate-100 text-slate-500 mt-2";
+                        feedbackDiv.innerHTML = "❌ No answer provided (0 / 5 marks)";
+                        feedbackDiv.classList.remove('hidden');
+                    }
+                    continue;
+                }
+
+                const expectedKeywords = CORRECT_KEYS.longKeywords[`long${i}`];
+                let matches = [];
+                expectedKeywords.forEach(kw => {
+                    if (ansText.includes(kw)) {
+                        matches.push(kw);
+                    }
+                });
+
+                // Award up to 5 marks based on keyword count
+                let questionAwarded = Math.min(5, matches.length);
+                if (!isForcedCheat) {
+                    longScore += questionAwarded;
+                }
+
+                if (feedbackDiv) {
+                    feedbackDiv.classList.remove('hidden');
+                    if (questionAwarded >= 3) {
+                        feedbackDiv.className = "text-xs font-semibold p-2 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-800 mt-2";
+                    } else if (questionAwarded >= 1) {
+                        feedbackDiv.className = "text-xs font-semibold p-2 rounded-md bg-amber-50 border border-amber-200 text-amber-800 mt-2";
+                    } else {
+                        feedbackDiv.className = "text-xs font-semibold p-2 rounded-md bg-red-50 border border-red-200 text-red-800 mt-2";
+                    }
+                    feedbackDiv.innerHTML = `🌟 AI Grading Grade: ${isForcedCheat ? 0 : questionAwarded} / 5 Marks <br/> <span class="text-[10px] text-slate-500">Key terms recognized: ${matches.length > 0 ? matches.join(', ') : 'none'}</span>`;
+                }
+            }
+
+            const totalScore = isForcedCheat ? 0 : (mcqScore + blanksScore + matchScore + shortScore + longScore);
+
+            // Display scores breakdown inside dashboard card
+            document.getElementById('score-breakdown-mcq').innerText = `${isForcedCheat ? 0 : mcqScore}/20`;
+            document.getElementById('score-breakdown-blanks').innerText = `${isForcedCheat ? 0 : blanksScore}/10`;
+            document.getElementById('score-breakdown-match').innerText = `${isForcedCheat ? 0 : matchScore}/10`;
+            document.getElementById('score-breakdown-short').innerText = `${isForcedCheat ? 0 : shortScore}/30`;
+            document.getElementById('score-breakdown-long').innerText = `${isForcedCheat ? 0 : longScore}/30`;
+
+            // Display total metrics
+            document.getElementById('res-student-name').innerText = candidateProfile.name;
+            document.getElementById('res-student-id').innerText = candidateProfile.id;
+            document.getElementById('res-final-score').innerText = `${totalScore} / 100`;
+            
+            // Core Grading logic out of 100
+            let gradeVal = "F (Fail)";
+            if (!isForcedCheat) {
+                if (totalScore >= 90) gradeVal = "Grade A* (Distinction)";
+                else if (totalScore >= 80) gradeVal = "Grade A (Excellent)";
+                else if (totalScore >= 70) gradeVal = "Grade B (Very Good)";
+                else if (totalScore >= 50) gradeVal = "Grade C (Pass)";
+                else gradeVal = "Grade F (Unsatisfactory)";
+            } else {
+                gradeVal = "DISQUALIFIED (VIOLATION)";
+            }
+            document.getElementById('res-grade-badge').innerText = gradeVal;
+
+            document.getElementById('final-graded-score').innerText = `${totalScore}/100`;
+            document.getElementById('cert-candidate-name').innerText = candidateProfile.name;
+            document.getElementById('cert-candidate-id').innerText = candidateProfile.id;
+            document.getElementById('cert-graded-score').innerText = `${totalScore}/100 Marks`;
+            
+            const hash = Math.random().toString(36).substring(2, 10).toUpperCase() + "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+            document.getElementById('cert-hash').innerText = hash;
+
+            generateTeacherManifestReport(totalScore, shortScore, longScore);
+        }
+
+        // Compile teacher answers sheet cleanly
+        function generateTeacherManifestReport(totalScore, shortScore, longScore) {
+            let rawHTML = `
+                <div class="bg-slate-50 border border-slate-200 p-6 rounded-2xl mb-8 space-y-2 text-sm text-slate-600">
+                    <h3 class="text-base font-extrabold text-pearson-dark uppercase tracking-wider mb-2">CANDIDATE GENERAL MANIFEST</h3>
+                    <p><strong>Candidate Name:</strong> ${candidateProfile.name}</p>
+                    <p><strong>Candidate ID / Roll:</strong> ${candidateProfile.id}</p>
+                    <p><strong>Pearson Platform Graded Points:</strong> <span class="text-pearson-blue font-black">${totalScore}/100 Marks</span></p>
+                    <p><strong>Total Recorded Violations:</strong> ${tabBlurViolations}/3 Blur Cycles</p>
+                    ${tabBlurViolations >= 3 ? `<p class="text-red-600 font-extrabold bg-red-50 p-2.5 rounded-lg border border-red-100 inline-block">[SECURITY PENALTY] EXAM COMPROMISED. TOTAL POINT RESET TO ZERO.</p>` : ''}
+                </div>
+            `;
+
+            rawHTML += `<h3 class="text-lg font-black text-pearson-blue border-b pb-2 mb-4 mt-8">SECTION 4: SHORT ANSWERS RESPONSE KEY (30 Marks total - Autograded: ${shortScore} Marks)</h3>`;
+            for (let i = 1; i <= 10; i++) {
+                const ans = document.getElementById(`short${i}`)?.value || "";
+                const stem = document.getElementById(`short${i}`)?.previousElementSibling?.innerText || `Short Question ${i}`;
+                const autoRating = document.getElementById(`feedback-short${i}`)?.innerText || "";
+                rawHTML += `
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/60 border-l-4 border-l-pearson-blue text-sm">
+                        <p class="font-bold text-slate-800">${stem}</p>
+                        <p class="mt-2 text-slate-700 italic bg-white p-3 rounded-lg border border-slate-100 whitespace-pre-wrap">${ans ? ans : "[No response recorded]"}</p>
+                        <p class="mt-2 text-xs font-bold text-teal-800 bg-teal-50 p-2 rounded-lg border border-teal-100">${autoRating}</p>
+                    </div>
+                `;
+            }
+
+            rawHTML += `<h3 class="text-lg font-black text-pearson-blue border-b pb-2 mb-4 mt-12">SECTION 5: ESSAY DISCOURSE KEYS (30 Marks total - Autograded: ${longScore} Marks)</h3>`;
+            for (let i = 1; i <= 6; i++) {
+                const ans = document.getElementById(`long${i}`)?.value || "";
+                const stem = document.getElementById(`long${i}`)?.previousElementSibling?.innerText || `Long Question ${i}`;
+                const autoRating = document.getElementById(`feedback-long${i}`)?.innerText || "";
+                rawHTML += `
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/60 border-l-4 border-l-pearson-accent text-sm">
+                        <p class="font-bold text-slate-800">${stem}</p>
+                        <p class="mt-2 text-slate-700 italic bg-white p-3 rounded-lg border border-slate-100 whitespace-pre-wrap">${ans ? ans : "[No response recorded]"}</p>
+                        <p class="mt-2 text-xs font-bold text-amber-800 bg-amber-50 p-2 rounded-lg border border-amber-100">${autoRating}</p>
+                    </div>
+                `;
+            }
+
+            document.getElementById('essay-manifest-content').innerHTML = rawHTML;
+        }
+
+        // Submissions Confirm Dialog triggers
+        function initiateSubmitConfirmation(event) {
+            event.preventDefault();
+            const modal = document.getElementById('custom-confirm-modal');
+            modal.classList.remove('pointer-events-none', 'opacity-0');
+            modal.classList.add('opacity-100');
+            modal.firstElementChild.classList.remove('scale-90');
+            modal.firstElementChild.classList.add('scale-100');
+        }
+
+        function closeCustomConfirm() {
+            const modal = document.getElementById('custom-confirm-modal');
+            modal.classList.add('pointer-events-none', 'opacity-0');
+            modal.classList.remove('opacity-100');
+            modal.firstElementChild.classList.add('scale-90');
+            modal.firstElementChild.classList.remove('scale-100');
+        }
+
+        function confirmAndSubmitExam() {
+            closeCustomConfirm();
+            isExamActive = false;
+            clearInterval(countdownTimerInterval);
+            
+            calculateExamAnswers();
+            disableAllInputs();
+
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(err => console.log(err));
+            }
+
+            document.getElementById('exam-environment-stage').classList.add('hidden');
+            document.getElementById('results-dashboard-stage').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function scrollAndReviewPaper() {
+            document.getElementById('exam-environment-stage').classList.remove('hidden');
+            
+            // Hide candidate widget controls during review
+            document.querySelector('aside').classList.add('hidden');
+            document.querySelector('#secure-exam-form button[type="submit"]').parentElement.classList.add('hidden');
+            document.querySelector('#secure-exam-form').classList.replace('lg:col-span-3', 'lg:col-span-4');
+
+            document.querySelector('.question-card').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function revealEssayResponses() {
+            document.getElementById('results-dashboard-stage').classList.add('hidden');
+            document.getElementById('essay-manifest-stage').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function returnToCertificate() {
+            document.getElementById('essay-manifest-stage').classList.add('hidden');
+            document.getElementById('results-dashboard-stage').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
